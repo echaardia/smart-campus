@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Kuliah - Smart Campus</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Tambahan style khusus untuk jadwal */
+    .schedule-header {
+      display: grid;
+      grid-template-columns: 100px 1fr 120px 100px;
+      background: var(--primary);
+      padding: 12px;
+      border-radius: 16px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 100px 1fr 120px 100px;
+      background: var(--bg-light);
+      padding: 14px 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      transition: all 0.2s;
+      align-items: center;
+    }
+
+    .schedule-row:hover {
+      transform: translateX(5px);
+      background: var(--primary-light);
+    }
+
+    body.dark .schedule-row {
+      background: #1e2a3a;
+    }
+
+    body.dark .schedule-row:hover {
+      background: #2a3a4a;
+    }
+
+    .day-badge {
+      font-weight: bold;
+      color: var(--primary-dark);
+    }
+
+    .mk-name {
+      font-weight: 600;
+    }
+
+    .dosen-name {
+      font-size: 11px;
+      color: var(--text-gray);
+      margin-top: 4px;
+    }
+
+    .time {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .room {
+      font-size: 13px;
+    }
+
+    .today-badge {
+      background: var(--primary);
+      color: #333;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .ongoing-badge {
+      background: #4CAF50;
+      color: white;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      font-weight: bold;
+      margin-left: 8px;
+    }
+
+    .empty-schedule {
+      text-align: center;
+      padding: 40px;
+      color: var(--text-gray);
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, var(--primary-light), transparent);
+      border-left: 4px solid var(--primary);
+    }
+
+    @media (max-width: 600px) {
+      .schedule-header {
+        display: none;
+      }
+      
+      .schedule-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      
+      .schedule-row::before {
+        content: attr(data-day);
+        font-weight: bold;
+        color: var(--primary-dark);
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">💛 SmartCampus</div>
+    <div class="nav-icons">
+      <div class="notif-icon" onclick="location.href='notifikasi.html'">🔔 <span class="badge">2</span></div>
+      <div id="themeToggle">🌙</div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="card">
+      <h2>📅 Jadwal Kuliah</h2>
+      <p style="margin-bottom: 20px; color: var(--text-gray);">Semester Ganjil 2024/2025</p>
+      
+      <!-- Filter Hari -->
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-day="all">Semua Hari</button>
+        <button class="filter-btn" data-day="Senin">Senin</button>
+        <button class="filter-btn" data-day="Selasa">Selasa</button>
+        <button class="filter-btn" data-day="Rabu">Rabu</button>
+        <button class="filter-btn" data-day="Kamis">Kamis</button>
+        <button class="filter-btn" data-day="Jumat">Jumat</button>
+      </div>
+
+      <!-- Header Tabel -->
+      <div class="schedule-header">
+        <span>Hari</span>
+        <span>Mata Kuliah</span>
+        <span>Jam</span>
+        <span>Ruang</span>
+      </div>
+      
+      <!-- Container Jadwal -->
+      <div id="jadwalList"></div>
+    </div>
+
+    <!-- Informasi Akademik -->
+    <div class="card info-card">
+      <h2>📋 Informasi Akademik</h2>
+      <div style="display: flex; justify-content: space-between; margin-top: 15px;">
+        <div>
+          <p style="font-size: 12px; color: var(--text-gray);">Total SKS</p>
+          <p style="font-size: 24px; font-weight: bold;">24</p>
+        </div>
+        <div>
+          <p style="font-size: 12px; color: var(--text-gray);">Hadir</p>
+          <p style="font-size: 24px; font-weight: bold;">92%</p>
+        </div>
+        <div>
+          <p style="font-size: 12px; color: var(--text-gray);">Minggu Ke-</p>
+          <p style="font-size: 24px; font-weight: bold;" id="mingguKe">8</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="nav-item">🏠 Home</a>
+    <a href="jadwal.html" class="nav-item active">📅 Jadwal</a>
+    <a href="tugas.html" class="nav-item">📚 Tugas</a>
+    <a href="profil.html" class="nav-item">👤 Profil</a>
+  </nav>
+
+  <div id="toast"></div>
+
+  <script>
+    // Data jadwal mata kuliah lengkap
+    const jadwalMataKuliah = [
+      { hari: "Senin", mata_kuliah: "Analisa & Perancangan Sistem Informasi", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "R.301", dosen: "Dr. Siti Aminah" },
+      { hari: "Senin", mata_kuliah: "KPAM IV (PAL)", jam_mulai: "10:10", jam_selesai: "11:00", ruangan: "R.202", dosen: "Prof. Bambang" },
+      { hari: "Selasa", mata_kuliah: "Sistem Informasi Akuntansi", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "R.105", dosen: "Dra. Dewi Lestari" },
+      { hari: "Selasa", mata_kuliah: "Instalasi Komputer & Jaringan", jam_mulai: "10:10", jam_selesai: "11:50", ruangan: "Lab Komputer", dosen: "Ir. Hendra" },
+      { hari: "Selasa", mata_kuliah: "Pemrograman Web Mobile", jam_mulai: "13:30", jam_selesai: "16:00", ruangan: "Lab Mobile", dosen: "M. Rizki, S.Kom" },
+      { hari: "Rabu", mata_kuliah: "Tidak Ada Jadwal", jam_mulai: "-", jam_selesai: "-", ruangan: "-", dosen: "-", libur: true },
+      { hari: "Kamis", mata_kuliah: "Manajemen Keuangan", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "R.208", dosen: "Dr. Ahmad Fauzi" },
+      { hari: "Kamis", mata_kuliah: "Perilaku Organisasi", jam_mulai: "10:10", jam_selesai: "11:50", ruangan: "R.209", dosen: "Dr. Ratna Sari" },
+      { hari: "Kamis", mata_kuliah: "Pendidikan Agama Islam II", jam_mulai: "13:30", jam_selesai: "15:15", ruangan: "R.101", dosen: "KH. Ahmad" },
+      { hari: "Jumat", mata_kuliah: "Pemrograman WEB II", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "Lab Web", dosen: "M. Rizki, S.Kom" }
+    ];
+
+    // Cek hari ini
+    const hariMap = { 0: "Minggu", 1: "Senin", 2: "Selasa", 3: "Rabu", 4: "Kamis", 5: "Jumat", 6: "Sabtu" };
+    const today = hariMap[new Date().getDay()];
+    const currentHour = new Date().getHours();
+    const currentMinute = new Date().getMinutes();
+
+    function isOngoing(jamMulai, jamSelesai) {
+      if (jamMulai === "-") return false;
+      const [startHour, startMin] = jamMulai.split(":").map(Number);
+      const [endHour, endMin] = jamSelesai.split(":").map(Number);
+      const currentTime = currentHour + currentMinute / 60;
+      const startTime = startHour + startMin / 60;
+      const endTime = endHour + endMin / 60;
+      return currentTime >= startTime && currentTime <= endTime;
+    }
+
+    function formatJam(jamMulai, jamSelesai) {
+      if (jamMulai === "-") return "Libur";
+      return `${jamMulai} - ${jamSelesai}`;
+    }
+
+    function renderJadwal(filterHari = "all") {
+      const container = document.getElementById("jadwalList");
+      let filteredJadwal = jadwalMataKuliah;
+      
+      if (filterHari !== "all") {
+        filteredJadwal = jadwalMataKuliah.filter(j => j.hari === filterHari);
+      }
+
+      if (filteredJadwal.length === 0) {
+        container.innerHTML = `<div class="empty-schedule">📭 Tidak ada jadwal untuk hari ${filterHari}</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredJadwal.map(j => {
+        const isToday = j.hari === today;
+        const isOngoingNow = isToday && !j.libur && isOngoing(j.jam_mulai, j.jam_selesai);
+        const libur = j.libur || j.mata_kuliah === "Tidak Ada Jadwal";
+        
+        let styleOngoing = "";
+        if (isOngoingNow) {
+          styleOngoing = "border-left: 5px solid #4CAF50; background: rgba(76, 175, 80, 0.1);";
+        }
+        
+        return `
+          <div class="schedule-row" data-day="${j.hari}" style="${styleOngoing}">
+            <div class="day-badge">
+              ${j.hari} 
+              ${isToday ? '<span class="today-badge">Hari Ini</span>' : ''}
+              ${isOngoingNow ? '<span class="ongoing-badge">Sedang Berlangsung</span>' : ''}
+            </div>
+            <div class="mk-name">
+              ${libur ? '📌 ' : '📖 '} ${j.mata_kuliah}
+              ${!libur && j.dosen ? `<div class="dosen-name">👨‍🏫 ${j.dosen}</div>` : ''}
+            </div>
+            <div class="time">⏰ ${formatJam(j.jam_mulai, j.jam_selesai)}</div>
+            <div class="room">📍 ${libur ? 'Istirahat' : (j.ruangan === "-" ? "-" : j.ruangan)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Hitung minggu ke berapa dalam semester
+    function getMingguKe() {
+      const startDate = new Date(2024, 8, 2); // 2 September 2024
+      const now = new Date();
+      const diffTime = Math.abs(now - startDate);
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      const minggu = Math.ceil(diffDays / 7);
+      return Math.min(minggu, 16);
+    }
+
+    // Setup filter buttons
+    function initFilters() {
+      const btns = document.querySelectorAll('.filter-btn');
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          btns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const day = btn.dataset.day;
+          renderJadwal(day);
+          showToast(day === 'all' ? 'Menampilkan semua jadwal' : `Menampilkan jadwal ${day}`);
+        });
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2000);
+    }
+
+    // Dark Mode
+    function initTheme() {
+      const darkMode = localStorage.getItem('darkMode') === 'enabled';
+      if (darkMode) {
+        document.body.classList.add('dark');
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) themeToggle.textContent = '☀️';
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+      const themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) themeToggle.textContent = isDark ? '☀️' : '🌙';
+      showToast(isDark ? 'Mode gelap aktif' : 'Mode terang aktif');
+    }
+
+    // Set minggu ke
+    document.getElementById('mingguKe').textContent = getMingguKe();
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderJadwal("all");
+      initFilters();
+      
+      const themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+      }
+    });
+  </script>
+</body>
+</html>

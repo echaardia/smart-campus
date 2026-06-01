@@ -1,0 +1,84 @@
+{
+  "jadwal": [
+    {
+      "hari": "Senin",
+      "mata_kuliah": "Analisa & Perancangan Sistem Informasi",
+      "jam_mulai": "07:30",
+      "jam_selesai": "10:00",
+      "ruangan": "R.301",
+      "dosen": "Dr. Siti Aminah"
+    },
+    {
+      "hari": "Senin",
+      "mata_kuliah": "KPAM IV (PAL)",
+      "jam_mulai": "10:10",
+      "jam_selesai": "11:00",
+      "ruangan": "R.202",
+      "dosen": "Prof. Bambang"
+    },
+    {
+      "hari": "Selasa",
+      "mata_kuliah": "Sistem Informasi Akuntansi",
+      "jam_mulai": "07:30",
+      "jam_selesai": "10:00",
+      "ruangan": "R.105",
+      "dosen": "Dra. Dewi Lestari"
+    },
+    {
+      "hari": "Selasa",
+      "mata_kuliah": "Instalasi Komputer & Jaringan",
+      "jam_mulai": "10:10",
+      "jam_selesai": "11:50",
+      "ruangan": "Lab Komputer",
+      "dosen": "Ir. Hendra"
+    },
+    {
+      "hari": "Selasa",
+      "mata_kuliah": "Pemrograman Web Mobile",
+      "jam_mulai": "13:30",
+      "jam_selesai": "16:00",
+      "ruangan": "Lab Mobile",
+      "dosen": "M. Rizki, S.Kom"
+    },
+    {
+      "hari": "Rabu",
+      "mata_kuliah": "Libur / Self Study",
+      "jam_mulai": "-",
+      "jam_selesai": "-",
+      "ruangan": "-",
+      "dosen": "-"
+    },
+    {
+      "hari": "Kamis",
+      "mata_kuliah": "Manajemen Keuangan",
+      "jam_mulai": "07:30",
+      "jam_selesai": "10:00",
+      "ruangan": "R.208",
+      "dosen": "Dr. Ahmad Fauzi"
+    },
+    {
+      "hari": "Kamis",
+      "mata_kuliah": "Perilaku Organisasi",
+      "jam_mulai": "10:10",
+      "jam_selesai": "11:50",
+      "ruangan": "R.209",
+      "dosen": "Dr. Ratna Sari"
+    },
+    {
+      "hari": "Kamis",
+      "mata_kuliah": "Pendidikan Agama Islam II",
+      "jam_mulai": "13:30",
+      "jam_selesai": "15:15",
+      "ruangan": "R.101",
+      "dosen": "KH. Ahmad"
+    },
+    {
+      "hari": "Jumat",
+      "mata_kuliah": "Pemrograman WEB II",
+      "jam_mulai": "07:30",
+      "jam_selesai": "10:00",
+      "ruangan": "Lab Web",
+      "dosen": "M. Rizki, S.Kom"
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Smart Campus</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Tambahan style untuk dashboard */
+    .recent-tugas-list {
+      margin-top: 10px;
+    }
+
+    .recent-tugas-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .recent-tugas-item:last-child {
+      border-bottom: none;
+    }
+
+    .recent-tugas-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .recent-tugas-status {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .recent-tugas-status.pending {
+      background: #FF8C00;
+    }
+
+    .recent-tugas-status.completed {
+      background: #4CAF50;
+    }
+
+    .recent-tugas-nama {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .recent-tugas-deadline {
+      font-size: 11px;
+      color: var(--text-gray);
+    }
+
+    .view-all-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .view-all-link:hover {
+      text-decoration: underline;
+    }
+
+    .jadwal-hari-ini {
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .jadwal-item-small {
+      padding: 12px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .jadwal-item-small:last-child {
+      border-bottom: none;
+    }
+
+    .jadwal-time {
+      font-size: 12px;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    .jadwal-mk {
+      font-size: 14px;
+      font-weight: 500;
+      margin: 4px 0;
+    }
+
+    .jadwal-ruang {
+      font-size: 11px;
+      color: var(--text-gray);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px;
+      color: var(--text-gray);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">💛 SmartCampus</div>
+    <div class="nav-icons">
+      <div class="notif-icon" onclick="location.href='notifikasi.html'">
+        🔔 <span id="notifBadge" class="badge">2</span>
+      </div>
+      <div id="themeToggle">🌙</div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Profile Card -->
+    <div class="card welcome-card">
+      <img src="https://ui-avatars.com/api/?name=Bela+Sapira&background=FFD700&color=333&size=100&bold=true" alt="Profile" class="avatar">
+      <h2 id="greetingText">Halo, Bela 👋</h2>
+      <p>Selamat datang di Smart Campus 🚀 Platform untuk mengatur jadwal, tugas, dan aktivitas kampusmu.</p>
+    </div>
+
+    <!-- Statistik -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📚</div>
+        <div class="stat-value" id="totalTugas">0</div>
+        <div class="stat-label">Total Tugas</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-value" id="tugasSelesai">0</div>
+        <div class="stat-label">Selesai</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value" id="jadwalHariIniCount">0</div>
+        <div class="stat-label">Jadwal Hari Ini</div>
+      </div>
+    </div>
+
+    <!-- Jadwal Hari Ini -->
+    <div class="card">
+      <h2>📅 Jadwal Hari Ini</h2>
+      <div id="jadwalHariIni" class="jadwal-hari-ini"></div>
+    </div>
+
+    <!-- Progress Tugas -->
+    <div class="card">
+      <h2>📊 Progress Tugas</h2>
+      <div id="progressContainer"></div>
+    </div>
+
+    <!-- Daftar Tugas Terbaru -->
+    <div class="card">
+      <h2>📋 Tugas Terbaru</h2>
+      <div id="recentTugasList"></div>
+      <a href="tugas.html" class="view-all-link">Lihat semua tugas →</a>
+    </div>
+
+    <!-- Motivasi -->
+    <div class="card">
+      <h2>💡 Motivasi Hari Ini</h2>
+      <p id="quote" class="quote-text">Loading...</p>
+    </div>
+  </div>
+
+  <button class="fab" onclick="showQuickAdd()">+</button>
+
+  <nav class="bottom-nav">
+    <a href="dashboard.html" class="nav-item active">🏠 Home</a>
+    <a href="jadwal.html" class="nav-item">📅 Jadwal</a>
+    <a href="tugas.html" class="nav-item">📚 Tugas</a>
+    <a href="profil.html" class="nav-item">👤 Profil</a>
+  </nav>
+
+  <div id="toast"></div>
+
+  <script>
+    // Data jadwal mata kuliah
+    const jadwalMataKuliah = [
+      { hari: "Senin", mata_kuliah: "Analisa & Perancangan Sistem Informasi", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "R.301" },
+      { hari: "Senin", mata_kuliah: "KPAM IV (PAL)", jam_mulai: "10:10", jam_selesai: "11:00", ruangan: "R.202" },
+      { hari: "Selasa", mata_kuliah: "Sistem Informasi Akuntansi", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "R.105" },
+      { hari: "Selasa", mata_kuliah: "Instalasi Komputer & Jaringan", jam_mulai: "10:10", jam_selesai: "11:50", ruangan: "Lab Komputer" },
+      { hari: "Selasa", mata_kuliah: "Pemrograman Web Mobile", jam_mulai: "13:30", jam_selesai: "16:00", ruangan: "Lab Mobile" },
+      { hari: "Rabu", mata_kuliah: "Tidak Ada Jadwal", jam_mulai: "-", jam_selesai: "-", ruangan: "-", libur: true },
+      { hari: "Kamis", mata_kuliah: "Manajemen Keuangan", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "R.208" },
+      { hari: "Kamis", mata_kuliah: "Perilaku Organisasi", jam_mulai: "10:10", jam_selesai: "11:50", ruangan: "R.209" },
+      { hari: "Kamis", mata_kuliah: "Pendidikan Agama Islam II", jam_mulai: "13:30", jam_selesai: "15:15", ruangan: "R.101" },
+      { hari: "Jumat", mata_kuliah: "Pemrograman WEB II", jam_mulai: "07:30", jam_selesai: "10:00", ruangan: "Lab Web" }
+    ];
+
+    // Data tugas (sinkron dengan localStorage dari tugas.html)
+    let tugasData = [];
+
+    function loadTugasFromStorage() {
+      const stored = localStorage.getItem('tugasSmartCampus');
+      if (stored) {
+        tugasData = JSON.parse(stored);
+      } else {
+        tugasData = [
+          { id: 1, nama: "Final Project Smart Campus Mobile", matkul: "Pemrograman Web", deadline: "2024-12-20", completed: false },
+          { id: 2, nama: "UAS Pemrograman WEB II", matkul: "Pemrograman Web", deadline: "2024-12-25", completed: false },
+          { id: 3, nama: "ERD & Implementasi Basis Data", matkul: "Basis Data", deadline: "2024-12-18", completed: true },
+          { id: 4, nama: "Dokumen SKPL Analisa Sistem", matkul: "Analisa Sistem", deadline: "2024-12-22", completed: false },
+          { id: 5, nama: "Laporan Praktikum Jaringan", matkul: "Jaringan Komputer", deadline: "2024-12-19", completed: true },
+          { id: 6, nama: "Laporan Akhir KPAM", matkul: "KPAM", deadline: "2024-12-28", completed: false }
+        ];
+        saveTugasToStorage();
+      }
+    }
+
+    function saveTugasToStorage() {
+      localStorage.setItem('tugasSmartCampus', JSON.stringify(tugasData));
+    }
+
+    // Format tanggal
+    function formatTanggal(tanggal) {
+      if (!tanggal) return 'Tidak ada deadline';
+      const tgl = new Date(tanggal);
+      const options = { day: 'numeric', month: 'long', year: 'numeric' };
+      return tgl.toLocaleDateString('id-ID', options);
+    }
+
+    // Cek deadline mendekat
+    function isDeadlineMendekat(deadline) {
+      if (!deadline) return false;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const deadlineDate = new Date(deadline);
+      const diffTime = deadlineDate - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      return diffDays >= 0 && diffDays <= 3;
+    }
+
+    // Tampilkan jadwal hari ini
+    function tampilkanJadwalHariIni() {
+      const container = document.getElementById('jadwalHariIni');
+      const hariMap = { 0: "Minggu", 1: "Senin", 2: "Selasa", 3: "Rabu", 4: "Kamis", 5: "Jumat", 6: "Sabtu" };
+      const today = hariMap[new Date().getDay()];
+      
+      const jadwalToday = jadwalMataKuliah.filter(j => j.hari === today && !j.libur);
+      
+      if (jadwalToday.length === 0) {
+        container.innerHTML = `<div class="empty-state">🎉 Tidak ada jadwal hari ini<br>Istirahat atau kerjakan tugas yuk!</div>`;
+        document.getElementById('jadwalHariIniCount').textContent = '0';
+        return;
+      }
+      
+      container.innerHTML = jadwalToday.map(j => `
+        <div class="jadwal-item-small">
+          <div class="jadwal-time">🕐 ${j.jam_mulai} - ${j.jam_selesai}</div>
+          <div class="jadwal-mk">📖 ${j.mata_kuliah}</div>
+          <div class="jadwal-ruang">📍 ${j.ruangan}</div>
+        </div>
+      `).join('');
+      
+      document.getElementById('jadwalHariIniCount').textContent = jadwalToday.length;
+    }
+
+    // Tampilkan progress tugas
+    function tampilkanProgressTugas() {
+      const container = document.getElementById('progressContainer');
+      const total = tugasData.length;
+      const selesai = tugasData.filter(t => t.completed).length;
+      const percent = total > 0 ? Math.round((selesai / total) * 100) : 0;
+      
+      // Update statistik di card statistik
+      document.getElementById('totalTugas').textContent = total;
+      document.getElementById('tugasSelesai').textContent = selesai;
+      
+      container.innerHTML = `
+        <div class="progress-item">
+          <div class="progress-header">
+            <span>📊 Progress Keseluruhan</span>
+            <span>${selesai}/${total} (${percent}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${percent}%"></div>
+          </div>
+        </div>
+        <div style="margin-top: 15px;">
+          ${tugasData.slice(0, 4).map(t => `
+            <div class="progress-item">
+              <div class="progress-header">
+                <span>${t.nama.length > 30 ? t.nama.substring(0, 30) + '...' : t.nama}</span>
+                <span>${t.completed ? '✅ Selesai' : '⏳ Pending'}</span>
+              </div>
+            </div>
+          `).join('')}
+          ${tugasData.length > 4 ? '<div style="text-align:center; margin-top:10px; font-size:12px; color:var(--text-gray);">dan ' + (tugasData.length - 4) + ' tugas lainnya...</div>' : ''}
+        </div>
+      `;
+    }
+
+    // Tampilkan daftar tugas terbaru (5 tugas terbaru/terdekat)
+    function tampilkanTugasTerbaru() {
+      const container = document.getElementById('recentTugasList');
+      
+      // Urutkan: yang belum selesai di atas, deadline terdekat
+      const sortedTugas = [...tugasData].sort((a, b) => {
+        if (a.completed !== b.completed) return a.completed ? 1 : -1;
+        if (a.deadline && b.deadline) return new Date(a.deadline) - new Date(b.deadline);
+        return 0;
+      });
+      
+      const recentTugas = sortedTugas.slice(0, 5);
+      
+      if (recentTugas.length === 0) {
+        container.innerHTML = `<div class="empty-state">📭 Belum ada tugas</div>`;
+        return;
+      }
+      
+      container.innerHTML = recentTugas.map(t => {
+        const mendekat = !t.completed && isDeadlineMendekat(t.deadline);
+        return `
+          <div class="recent-tugas-item">
+            <div class="recent-tugas-info">
+              <div class="recent-tugas-status ${t.completed ? 'completed' : 'pending'}"></div>
+              <div>
+                <div class="recent-tugas-nama">${t.nama.length > 35 ? t.nama.substring(0, 35) + '...' : t.nama}</div>
+                <div class="recent-tugas-deadline">
+                  📚 ${t.matkul} | 📅 ${t.deadline ? formatTanggal(t.deadline) : 'Tanpa deadline'}
+                  ${mendekat ? ' ⚠️ Mendekat' : ''}
+                </div>
+              </div>
+            </div>
+            <div>${t.completed ? '✅' : '⏳'}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Quote motivasi
+    const quotes = [
+      "✨ Jangan takut gagal, takutlah untuk tidak mencoba!",
+      "💪 Proses tidak akan mengkhianati hasil.",
+      "📖 Belajar sedikit setiap hari lebih baik daripada tidak sama sekali.",
+      "🔥 Masa depan dibangun dari konsistensi hari ini.",
+      "🎯 Fokus pada progres, bukan perfeksionisme.",
+      "🌟 Kesuksesan dimulai dari keberanian untuk memulai.",
+      "💡 Hari ini adalah kesempatan kedua untuk menjadi lebih baik.",
+      "📚 Tetap semangat, Bela! Kamu pasti bisa!"
+    ];
+
+    function updateQuote() {
+      const quoteEl = document.getElementById('quote');
+      if (quoteEl) {
+        const random = Math.floor(Math.random() * quotes.length);
+        quoteEl.innerHTML = `"${quotes[random]}"`;
+      }
+    }
+
+    // Greeting based on time
+    function updateGreeting() {
+      const hour = new Date().getHours();
+      let greeting = '';
+      if (hour < 12) greeting = 'Selamat pagi ☀️';
+      else if (hour < 18) greeting = 'Selamat siang 🌤️';
+      else greeting = 'Selamat malam 🌙';
+      
+      const greetingEl = document.getElementById('greetingText');
+      if (greetingEl) {
+        greetingEl.innerHTML = `${greeting}, Bela! 👋`;
+      }
+    }
+
+    // Quick add
+    function showQuickAdd() {
+      showToast('✨ Tambah tugas cepat: buka halaman Tugas');
+    }
+
+    // Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2000);
+    }
+
+    // Dark Mode
+    function initTheme() {
+      const darkMode = localStorage.getItem('darkMode') === 'enabled';
+      if (darkMode) {
+        document.body.classList.add('dark');
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) themeToggle.textContent = '☀️';
+      }
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
+      const themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) themeToggle.textContent = isDark ? '☀️' : '🌙';
+      showToast(isDark ? '🌙 Mode gelap aktif' : '☀️ Mode terang aktif');
+    }
+
+    // Refresh semua data
+    function refreshDashboard() {
+      loadTugasFromStorage();
+      tampilkanJadwalHariIni();
+      tampilkanProgressTugas();
+      tampilkanTugasTerbaru();
+      updateQuote();
+      updateGreeting();
+    }
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      refreshDashboard();
+      
+      const themeToggle = document.getElementById('themeToggle');
+      if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+      }
+      
+      // Set interval untuk quote (10 detik)
+      setInterval(() => {
+        updateQuote();
+      }, 10000);
+      
+      // Update dashboard setiap kali halaman ditampilkan (untuk sync dari halaman tugas)
+      window.addEventListener('pageshow', () => {
+        refreshDashboard();
+      });
+    });
+  </script>
+</body>
+</html>
