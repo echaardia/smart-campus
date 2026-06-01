@@ -6,14 +6,9 @@
   <title>Profil - Smart Campus</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Style untuk foto profil & sosial media */
+    /* Style untuk profil */
     .profile-header {
-      position: relative;
-    }
-
-    .photo-wrapper {
-      position: relative;
-      display: inline-block;
+      text-align: center;
     }
 
     .profile-avatar {
@@ -23,39 +18,55 @@
       object-fit: cover;
       border: 4px solid var(--primary);
       box-shadow: var(--shadow);
-      cursor: pointer;
     }
 
-    .camera-icon {
-      position: absolute;
-      bottom: 5px;
-      right: 5px;
-      background: var(--primary);
-      border-radius: 50%;
-      width: 32px;
-      height: 32px;
+    .profile-name {
+      font-size: 24px;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      color: var(--primary-dark);
+    }
+
+    .nim {
+      color: var(--text-gray);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .profile-info {
+      margin: 24px 0;
+    }
+
+    .info-item {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      cursor: pointer;
-      border: 2px solid white;
-      transition: all 0.2s;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .camera-icon:hover {
-      transform: scale(1.1);
+    body.light .info-item {
+      border-bottom-color: rgba(0, 0, 0, 0.1);
     }
 
-    #uploadFoto {
-      display: none;
+    .info-label {
+      font-weight: 600;
+      color: var(--text-gray);
+    }
+
+    .info-value {
+      font-weight: 500;
+      color: var(--text-dark);
     }
 
     /* Sosial Media Section */
     .sosial-media-section {
       margin-top: 24px;
       padding-top: 20px;
-      border-top: 1px solid rgba(0, 0, 0, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.light .sosial-media-section {
+      border-top-color: rgba(0, 0, 0, 0.1);
     }
 
     .sosial-media-title {
@@ -103,108 +114,42 @@
       color: var(--text-dark);
     }
 
-    /* Warna icon sosmed saat hover */
-    .sosial-link.instagram:hover .sosial-icon { color: #E4405F; }
-    .sosial-link.github:hover .sosial-icon { color: #333; }
-    .sosial-link.linkedin:hover .sosial-icon { color: #0077B5; }
-    .sosial-link.twitter:hover .sosial-icon { color: #1DA1F2; }
-    .sosial-link.tiktok:hover .sosial-icon { color: #000000; }
-    .sosial-link.whatsapp:hover .sosial-icon { color: #25D366; }
-    .sosial-link.facebook:hover .sosial-icon { color: #1877F2; }
-    .sosial-link.youtube:hover .sosial-icon { color: #FF0000; }
+    /* Warna icon sosmed */
+    .sosial-link.instagram .sosial-icon { color: #E4405F; }
+    .sosial-link.github .sosial-icon { color: #fff; }
+    .sosial-link.linkedin .sosial-icon { color: #0077B5; }
+    .sosial-link.whatsapp .sosial-icon { color: #25D366; }
 
-    body.dark .sosial-link {
-      background: #1e2a3a;
-    }
+    body.light .sosial-link.github .sosial-icon { color: #333; }
 
-    body.dark .sosial-link.github .sosial-icon { color: #fff; }
-
-    /* Edit profil button */
-    .edit-profil-btn {
-      background: none;
-      border: 1px solid var(--primary);
-      color: var(--primary-dark);
-      padding: 8px 16px;
-      border-radius: 20px;
-      font-size: 12px;
+    .btn-logout {
+      width: 100%;
+      padding: 14px;
+      background: #ef476f;
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: bold;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 24px;
       transition: all 0.2s;
     }
 
-    .edit-profil-btn:hover {
-      background: var(--primary-light);
+    .btn-logout:hover {
+      transform: translateY(-2px);
+      background: #d63a5e;
     }
 
-    /* Modal edit profil */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .modal-content {
-      background: var(--white);
-      border-radius: 24px;
-      padding: 24px;
-      width: 90%;
-      max-width: 350px;
-      animation: slideUp 0.3s ease;
-    }
-
-    .modal-content h3 {
-      margin-bottom: 20px;
-      color: var(--primary-dark);
-    }
-
-    .modal-content input {
-      width: 100%;
-      padding: 12px;
-      border: 2px solid var(--primary-light);
-      border-radius: 16px;
-      margin-bottom: 15px;
-      background: var(--bg-light);
-    }
-
-    .modal-buttons {
-      display: flex;
-      gap: 10px;
-    }
-
-    .modal-buttons button {
-      flex: 1;
+    /* Bio text */
+    .bio-text {
+      text-align: center;
+      margin-top: 15px;
       padding: 10px;
-      border: none;
+      background: rgba(255, 215, 0, 0.1);
       border-radius: 16px;
-      cursor: pointer;
-    }
-
-    .btn-save {
-      background: var(--primary);
-      font-weight: bold;
-    }
-
-    .btn-cancel {
-      background: #ef476f;
-      color: white;
-    }
-
-    @keyframes slideUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      font-size: 13px;
+      color: var(--text-gray);
     }
   </style>
 </head>
@@ -213,47 +158,50 @@
     <div class="logo">💛 SmartCampus</div>
     <div class="nav-icons">
       <div class="notif-icon" onclick="location.href='notifikasi.html'">🔔 <span class="badge">2</span></div>
-      <div id="themeToggle">🌙</div>
+      <div id="themeToggle">☀️</div>
     </div>
   </nav>
 
   <div class="container">
     <div class="card profile-card">
       <div class="profile-header">
-        <div class="photo-wrapper">
-          <img id="profileImage" src="https://ui-avatars.com/api/?name=Bela+Sapira&background=FFD700&color=333&size=120&bold=true" alt="Profile" class="profile-avatar" onclick="document.getElementById('uploadFoto').click()">
-          <div class="camera-icon" onclick="document.getElementById('uploadFoto').click()">📷</div>
+        <!-- FOTO LANGSUNG DARI URL/GAMBAR -->
+        <img src="echa.jpeg" alt="Profile" class="profile-avatar" style="object-fit: cover;">
+        <h2 class="profile-name">Echa Ardia P</h2>
+        <p class="nim">NIM: 202410003</p>
+        <div class="bio-text">
+          📌 Mahasiswa aktif semester 5 | Tech Enthusiast | Selalu semangat belajar hal baru ✨
         </div>
-        <input type="file" id="uploadFoto" accept="image/*" style="display: none;">
-        <h2 id="profileName">Bela Sapira</h2>
-        <p class="nim">NIM: 202410001</p>
-        <button class="edit-profil-btn" onclick="openEditModal()">✏️ Edit Profil</button>
       </div>
       
       <div class="profile-info">
         <div class="info-item">
           <span class="info-label">📧 Email</span>
-          <span class="info-value" id="profileEmail">bela@campus.ac.id</span>
+          <span class="info-value">echaardia@gmail.com</span>
         </div>
         <div class="info-item">
           <span class="info-label">📱 No. HP</span>
-          <span class="info-value" id="profilePhone">0812-3456-7890</span>
+          <span class="info-value">0857-4577-0970</span>
         </div>
         <div class="info-item">
           <span class="info-label">🎓 Prodi</span>
-          <span class="info-value" id="profileProdi">Teknik Informatika</span>
+          <span class="info-value">D3 Komputerisasi Akuntansi</span>
         </div>
         <div class="info-item">
           <span class="info-label">🏫 Fakultas</span>
-          <span class="info-value" id="profileFakultas">Ilmu Komputer</span>
+          <span class="info-value">Fakultas Komputer</span>
         </div>
         <div class="info-item">
           <span class="info-label">📊 IPK</span>
-          <span class="info-value" id="profileIpk">3.85</span>
+          <span class="info-value">3.85</span>
         </div>
         <div class="info-item">
           <span class="info-label">✅ SKS Lulus</span>
-          <span class="info-value" id="profileSks">86</span>
+          <span class="info-value">86</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">📍 Semester</span>
+          <span class="info-value">Semester 5</span>
         </div>
       </div>
 
@@ -262,25 +210,19 @@
         <div class="sosial-media-title">
           🌐 <span>Media Sosial</span>
         </div>
-        <div class="sosial-icons" id="sosialLinks">
+        <div class="sosial-icons">
           <!-- Instagram -->
-          <a href="https://instagram.com/whitecagess" target="_blank" class="sosial-link instagram" id="linkInstagram">
+          <a href="https://instagram.com/whitecagess" target="_blank" class="sosial-link instagram">
             <span class="sosial-icon">📷</span>
             <span class="sosial-name">Instagram</span>
           </a>
           <!-- GitHub -->
-          <a href="https://github.com/echaardia" target="_blank" class="sosial-link github" id="linkGithub">
+          <a href="https://github.com/echaardia" target="_blank" class="sosial-link github">
             <span class="sosial-icon">🐙</span>
             <span class="sosial-name">GitHub</span>
           </a>
-          <!-- LinkedIn -->
-          <a href="https://linkedin.com/in/-" target="_blank" class="sosial-link linkedin" id="linkLinkedin">
-            <span class="sosial-icon">🔗</span>
-            <span class="sosial-name">LinkedIn</span>
-          </a>
-         
           <!-- WhatsApp -->
-          <a href="https://wa.me/6281234567890" target="_blank" class="sosial-link whatsapp" id="linkWhatsapp">
+          <a href="https://wa.me/6285745770970" target="_blank" class="sosial-link whatsapp">
             <span class="sosial-icon">💬</span>
             <span class="sosial-name">WhatsApp</span>
           </a>
@@ -288,43 +230,6 @@
       </div>
 
       <button class="btn-logout" onclick="logout()">🚪 Logout</button>
-    </div>
-  </div>
-
-  <!-- Modal Edit Profil -->
-  <div id="editModal" class="modal">
-    <div class="modal-content">
-      <h3>✏️ Edit Profil</h3>
-      <input type="text" id="editNama" placeholder="Nama Lengkap">
-      <input type="email" id="editEmail" placeholder="Email">
-      <input type="text" id="editPhone" placeholder="No. HP">
-      <input type="text" id="editProdi" placeholder="Program Studi">
-      <input type="text" id="editFakultas" placeholder="Fakultas">
-      <input type="text" id="editIpk" placeholder="IPK">
-      <input type="text" id="editSks" placeholder="SKS Lulus">
-      
-      <div class="modal-buttons">
-        <button class="btn-save" onclick="saveProfil()">Simpan</button>
-        <button class="btn-cancel" onclick="closeEditModal()">Batal</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Modal Edit Sosmed -->
-  <div id="editSosmedModal" class="modal">
-    <div class="modal-content">
-      <h3>🔗 Edit Link Sosial Media</h3>
-      <input type="text" id="editInstagram" placeholder="Link Instagram">
-      <input type="text" id="editGithub" placeholder="Link GitHub">
-      <input type="text" id="editLinkedin" placeholder="Link LinkedIn">
-      <input type="text" id="editTwitter" placeholder="Link Twitter/X">
-      <input type="text" id="editTiktok" placeholder="Link TikTok">
-      <input type="text" id="editWhatsapp" placeholder="Link WhatsApp (wa.me/...)">
-      
-      <div class="modal-buttons" style="margin-top: 15px;">
-        <button class="btn-save" onclick="saveSosmed()">Simpan Link</button>
-        <button class="btn-cancel" onclick="closeSosmedModal()">Batal</button>
-      </div>
     </div>
   </div>
 
@@ -338,144 +243,7 @@
   <div id="toast"></div>
 
   <script>
-    // Load data profil dari localStorage
-    function loadProfil() {
-      const savedProfil = localStorage.getItem('profilSmartCampus');
-      if (savedProfil) {
-        const profil = JSON.parse(savedProfil);
-        document.getElementById('profileName').textContent = profil.nama || 'Bela Sapira';
-        document.getElementById('profileEmail').textContent = profil.email || 'bela@campus.ac.id';
-        document.getElementById('profilePhone').textContent = profil.phone || '0812-3456-7890';
-        document.getElementById('profileProdi').textContent = profil.prodi || 'Teknik Informatika';
-        document.getElementById('profileFakultas').textContent = profil.fakultas || 'Ilmu Komputer';
-        document.getElementById('profileIpk').textContent = profil.ipk || '3.85';
-        document.getElementById('profileSks').textContent = profil.sks || '86';
-      }
-      
-      // Load foto profil
-      const savedFoto = localStorage.getItem('fotoProfil');
-      if (savedFoto) {
-        document.getElementById('profileImage').src = savedFoto;
-      }
-      
-      // Load link sosial media
-      const savedSosmed = localStorage.getItem('sosmedLinks');
-      if (savedSosmed) {
-        const sosmed = JSON.parse(savedSosmed);
-        if (sosmed.instagram) document.getElementById('linkInstagram').href = sosmed.instagram;
-        if (sosmed.github) document.getElementById('linkGithub').href = sosmed.github;
-        if (sosmed.linkedin) document.getElementById('linkLinkedin').href = sosmed.linkedin;
-        if (sosmed.twitter) document.getElementById('linkTwitter').href = sosmed.twitter;
-        if (sosmed.tiktok) document.getElementById('linkTiktok').href = sosmed.tiktok;
-        if (sosmed.whatsapp) document.getElementById('linkWhatsapp').href = sosmed.whatsapp;
-      }
-    }
-
-    // Simpan profil
-    function saveProfil() {
-      const profil = {
-        nama: document.getElementById('editNama').value,
-        email: document.getElementById('editEmail').value,
-        phone: document.getElementById('editPhone').value,
-        prodi: document.getElementById('editProdi').value,
-        fakultas: document.getElementById('editFakultas').value,
-        ipk: document.getElementById('editIpk').value,
-        sks: document.getElementById('editSks').value
-      };
-      
-      localStorage.setItem('profilSmartCampus', JSON.stringify(profil));
-      
-      // Update tampilan
-      document.getElementById('profileName').textContent = profil.nama;
-      document.getElementById('profileEmail').textContent = profil.email;
-      document.getElementById('profilePhone').textContent = profil.phone;
-      document.getElementById('profileProdi').textContent = profil.prodi;
-      document.getElementById('profileFakultas').textContent = profil.fakultas;
-      document.getElementById('profileIpk').textContent = profil.ipk;
-      document.getElementById('profileSks').textContent = profil.sks;
-      
-      closeEditModal();
-      showToast('✅ Profil berhasil disimpan!');
-    }
-
-    // Upload foto
-    document.getElementById('uploadFoto').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = function(event) {
-          const fotoUrl = event.target.result;
-          document.getElementById('profileImage').src = fotoUrl;
-          localStorage.setItem('fotoProfil', fotoUrl);
-          showToast('📸 Foto profil berhasil diupdate!');
-        };
-        reader.readAsDataURL(file);
-      }
-    });
-
-    // Simpan link sosial media
-    function saveSosmed() {
-      const sosmed = {
-        instagram: document.getElementById('editInstagram').value,
-        github: document.getElementById('editGithub').value,
-        linkedin: document.getElementById('editLinkedin').value,
-        twitter: document.getElementById('editTwitter').value,
-        tiktok: document.getElementById('editTiktok').value,
-        whatsapp: document.getElementById('editWhatsapp').value
-      };
-      
-      localStorage.setItem('sosmedLinks', JSON.stringify(sosmed));
-      
-      // Update link
-      if (sosmed.instagram) document.getElementById('linkInstagram').href = sosmed.instagram;
-      if (sosmed.github) document.getElementById('linkGithub').href = sosmed.github;
-      if (sosmed.linkedin) document.getElementById('linkLinkedin').href = sosmed.linkedin;
-      if (sosmed.twitter) document.getElementById('linkTwitter').href = sosmed.twitter;
-      if (sosmed.tiktok) document.getElementById('linkTiktok').href = sosmed.tiktok;
-      if (sosmed.whatsapp) document.getElementById('linkWhatsapp').href = sosmed.whatsapp;
-      
-      closeSosmedModal();
-      showToast('🔗 Link sosial media berhasil disimpan!');
-    }
-
-    // Modal functions
-    function openEditModal() {
-      // Isi form dengan data saat ini
-      document.getElementById('editNama').value = document.getElementById('profileName').textContent;
-      document.getElementById('editEmail').value = document.getElementById('profileEmail').textContent;
-      document.getElementById('editPhone').value = document.getElementById('profilePhone').textContent;
-      document.getElementById('editProdi').value = document.getElementById('profileProdi').textContent;
-      document.getElementById('editFakultas').value = document.getElementById('profileFakultas').textContent;
-      document.getElementById('editIpk').value = document.getElementById('profileIpk').textContent;
-      document.getElementById('editSks').value = document.getElementById('profileSks').textContent;
-      
-      document.getElementById('editModal').style.display = 'flex';
-    }
-
-    function closeEditModal() {
-      document.getElementById('editModal').style.display = 'none';
-    }
-
-    function openSosmedModal() {
-      // Load existing sosmed links
-      const savedSosmed = localStorage.getItem('sosmedLinks');
-      if (savedSosmed) {
-        const sosmed = JSON.parse(savedSosmed);
-        document.getElementById('editInstagram').value = sosmed.instagram || '';
-        document.getElementById('editGithub').value = sosmed.github || '';
-        document.getElementById('editLinkedin').value = sosmed.linkedin || '';
-        document.getElementById('editTwitter').value = sosmed.twitter || '';
-        document.getElementById('editTiktok').value = sosmed.tiktok || '';
-        document.getElementById('editWhatsapp').value = sosmed.whatsapp || '';
-      }
-      document.getElementById('editSosmedModal').style.display = 'flex';
-    }
-
-    function closeSosmedModal() {
-      document.getElementById('editSosmedModal').style.display = 'none';
-    }
-
-    // Toast
+    // Toast notification
     function showToast(message) {
       let toast = document.getElementById('toast');
       if (!toast) {
@@ -490,23 +258,46 @@
       }, 2000);
     }
 
-    // Dark Mode
+    // Dark Mode - Default DARK
     function initTheme() {
-      const darkMode = localStorage.getItem('darkMode') === 'enabled';
-      if (darkMode) {
+      const savedTheme = localStorage.getItem('darkMode');
+      
+      if (savedTheme === null) {
+        // Default ke dark mode
+        document.body.classList.add('dark');
+        localStorage.setItem('darkMode', 'enabled');
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) themeToggle.textContent = '☀️';
+      } else if (savedTheme === 'enabled') {
         document.body.classList.add('dark');
         const themeToggle = document.getElementById('themeToggle');
         if (themeToggle) themeToggle.textContent = '☀️';
+      } else {
+        document.body.classList.remove('dark');
+        document.body.classList.add('light');
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) themeToggle.textContent = '🌙';
       }
     }
 
     function toggleTheme() {
-      document.body.classList.toggle('dark');
       const isDark = document.body.classList.contains('dark');
-      localStorage.setItem('darkMode', isDark ? 'enabled' : 'disabled');
-      const themeToggle = document.getElementById('themeToggle');
-      if (themeToggle) themeToggle.textContent = isDark ? '☀️' : '🌙';
-      showToast(isDark ? '🌙 Mode gelap aktif' : '☀️ Mode terang aktif');
+      
+      if (isDark) {
+        document.body.classList.remove('dark');
+        document.body.classList.add('light');
+        localStorage.setItem('darkMode', 'disabled');
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) themeToggle.textContent = '🌙';
+        showToast('☀️ Mode terang aktif');
+      } else {
+        document.body.classList.remove('light');
+        document.body.classList.add('dark');
+        localStorage.setItem('darkMode', 'enabled');
+        const themeToggle = document.getElementById('themeToggle');
+        if (themeToggle) themeToggle.textContent = '☀️';
+        showToast('🌙 Mode gelap aktif');
+      }
     }
 
     function logout() {
@@ -517,22 +308,11 @@
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
-      loadProfil();
       
       const themeToggle = document.getElementById('themeToggle');
       if (themeToggle) {
         themeToggle.addEventListener('click', toggleTheme);
       }
-      
-      // Tambah tombol edit sosmed di sosial media section
-      const sosmedSection = document.querySelector('.sosial-media-section');
-      const editSosmedBtn = document.createElement('button');
-      editSosmedBtn.textContent = '✏️ Edit Link';
-      editSosmedBtn.className = 'edit-profil-btn';
-      editSosmedBtn.style.marginTop = '10px';
-      editSosmedBtn.style.width = '100%';
-      editSosmedBtn.onclick = openSosmedModal;
-      sosmedSection.appendChild(editSosmedBtn);
     });
   </script>
 </body>
