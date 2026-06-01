@@ -90,12 +90,18 @@
       border-radius: 16px;
       font-size: 16px;
       transition: all 0.3s;
+      background: white;
+      color: #333;
     }
 
     .input-group input:focus {
       outline: none;
       border-color: #FFD700;
       box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+    }
+
+    .input-group input::placeholder {
+      color: #bbb;
     }
 
     .btn-login {
@@ -147,17 +153,17 @@
     <form id="loginForm">
       <div class="input-group">
         <label>📧 Email / NIM</label>
-        <input type="text" id="username" placeholder="bela@campus.ac.id" required>
+        <input type="text" id="username" placeholder="Masukkan email atau NIM" required>
       </div>
       <div class="input-group">
         <label>🔒 Password</label>
-        <input type="password" id="password" placeholder="••••••••" required>
+        <input type="password" id="password" placeholder="Masukkan password" required>
       </div>
       <button type="submit" class="btn-login">🚀 Login</button>
     </form>
 
     <div class="info">
-      <p>Demo: bela / bela123</p>
+      <p>Demo: echa / echa123</p>
     </div>
   </div>
 
@@ -168,16 +174,16 @@
       const password = document.getElementById('password').value;
       const errorDiv = document.getElementById('errorMsg');
 
-      if (username === 'bela' && password === 'bela123') {
+      if (username === 'echa' && password === 'echa123') {
         localStorage.setItem('user', JSON.stringify({
-          name: 'Bela Sapira',
-          nim: '202410001',
-          email: 'bela@campus.ac.id'
+          name: 'Echa Ardia',
+          nim: '202410003',
+          email: 'ardiachacha@gmail.com'
         }));
         window.location.href = 'dashboard.html';
       } else {
         errorDiv.style.display = 'block';
-        errorDiv.textContent = '❌ Username atau password salah! Gunakan bela / bela123';
+        errorDiv.textContent = '❌ Username atau password salah! Gunakan echa / echa123';
       }
     });
   </script>
