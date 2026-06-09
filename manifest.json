@@ -1,22 +1,60 @@
 {
-    "name": "Smart Campus Bela",
-    "short_name": "SmartCampus",
-    "description": "Aplikasi manajemen perkuliahan untuk mahasiswa",
-    "start_url": "index.html",
-    "display": "standalone",
-    "theme_color": "#FFD700",
-    "background_color": "#FFF9E6",
-    "orientation": "portrait",
-    "icons": [
-      {
-        "src": "https://img.icons8.com/color/96/graduation-cap.png",
-        "sizes": "96x96",
-        "type": "image/png"
-      },
-      {
-        "src": "https://img.icons8.com/color/192/graduation-cap.png",
-        "sizes": "192x192",
-        "type": "image/png"
-      }
-    ]
-  }
+  "name": "Smart Campus",
+  "short_name": "SmartCampus",
+  "description": "Aplikasi pengelola jadwal kuliah dan tugas mahasiswa",
+  "start_url": "login.html",
+  "display": "standalone",
+  "theme_color": "#6BB5D6",
+  "background_color": "#C5E8F7",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon-72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

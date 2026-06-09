@@ -2,11 +2,152 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <title>Profil - Smart Campus</title>
-  <link rel="stylesheet" href="style.css">
   <style>
-    /* Style untuk profil */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-gradient-start: #C5E8F7;
+      --bg-gradient-end: #8ECAE6;
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --text-primary: #2C5A75;
+      --text-secondary: #6B9AB5;
+      --primary: #6BB5D6;
+      --primary-dark: #4A9FC7;
+      --primary-light: #A8D8EA;
+      --success: #5BC0A5;
+      --warning: #FFB347;
+      --danger: #FF6B6B;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      --border-light: #CEE5F0;
+      --text-gray: #7A9BB3;
+      --hover-bg: #E8F3F9;
+      --bg-light: #F0F7FB;
+      --text-dark: #2C5A75;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+      min-height: 100vh;
+      padding-bottom: 80px;
+      color: var(--text-primary);
+    }
+
+    body.dark {
+      --bg-gradient-start: #1a3a4a;
+      --bg-gradient-end: #0f2b38;
+      --card-bg: #1e2f3a;
+      --text-primary: #E0F0F8;
+      --text-secondary: #A8C8D8;
+      --primary: #5A9EC2;
+      --primary-dark: #3A7A9A;
+      --primary-light: #2A5A6A;
+      --border-light: #2A4A5A;
+      --text-gray: #8AAABC;
+      --hover-bg: #2A4A5A;
+      --bg-light: #1a2a35;
+      --text-dark: #E0F0F8;
+    }
+
+    body.light {
+      --bg-gradient-start: #C5E8F7;
+      --bg-gradient-end: #8ECAE6;
+      --card-bg: rgba(255, 255, 255, 0.98);
+      --text-primary: #2C5A75;
+      --text-secondary: #6B9AB5;
+      --primary: #6BB5D6;
+      --primary-dark: #4A9FC7;
+      --primary-light: #A8D8EA;
+      --border-light: #CEE5F0;
+      --text-gray: #7A9BB3;
+      --hover-bg: #E8F3F9;
+      --bg-light: #F0F7FB;
+      --text-dark: #2C5A75;
+    }
+
+    .navbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .logo {
+      font-size: 20px;
+      font-weight: bold;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .notif-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .badge {
+      position: absolute;
+      top: -8px;
+      right: -12px;
+      background: var(--warning);
+      color: white;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    #themeToggle {
+      cursor: pointer;
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+
+    #themeToggle:hover {
+      transform: scale(1.1);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-light);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+    }
+
     .profile-header {
       text-align: center;
     }
@@ -33,6 +174,16 @@
       margin-bottom: 10px;
     }
 
+    .bio-text {
+      text-align: center;
+      margin-top: 15px;
+      padding: 10px;
+      background: var(--bg-light);
+      border-radius: 16px;
+      font-size: 13px;
+      color: var(--text-gray);
+    }
+
     .profile-info {
       margin: 24px 0;
     }
@@ -41,11 +192,7 @@
       display: flex;
       justify-content: space-between;
       padding: 14px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    body.light .info-item {
-      border-bottom-color: rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid var(--border-light);
     }
 
     .info-label {
@@ -58,15 +205,10 @@
       color: var(--text-dark);
     }
 
-    /* Sosial Media Section */
     .sosial-media-section {
       margin-top: 24px;
       padding-top: 20px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    body.light .sosial-media-section {
-      border-top-color: rgba(0, 0, 0, 0.1);
+      border-top: 1px solid var(--border-light);
     }
 
     .sosial-media-title {
@@ -114,18 +256,14 @@
       color: var(--text-dark);
     }
 
-    /* Warna icon sosmed */
     .sosial-link.instagram .sosial-icon { color: #E4405F; }
-    .sosial-link.github .sosial-icon { color: #fff; }
-    .sosial-link.linkedin .sosial-icon { color: #0077B5; }
+    .sosial-link.github .sosial-icon { color: var(--text-dark); }
     .sosial-link.whatsapp .sosial-icon { color: #25D366; }
-
-    body.light .sosial-link.github .sosial-icon { color: #333; }
 
     .btn-logout {
       width: 100%;
       padding: 14px;
-      background: #ef476f;
+      background: var(--danger);
       color: white;
       border: none;
       border-radius: 16px;
@@ -139,89 +277,124 @@
     .btn-logout:hover {
       transform: translateY(-2px);
       background: #d63a5e;
+      opacity: 0.9;
     }
 
-    /* Bio text */
-    .bio-text {
-      text-align: center;
-      margin-top: 15px;
-      padding: 10px;
-      background: rgba(255, 215, 0, 0.1);
-      border-radius: 16px;
-      font-size: 13px;
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card-bg);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    .nav-item {
+      text-decoration: none;
       color: var(--text-gray);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s;
+    }
+
+    .nav-item.active {
+      color: var(--primary-dark);
+      font-weight: bold;
+    }
+
+    .nav-item:hover {
+      color: var(--primary-dark);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text-primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      display: none;
+      z-index: 200;
+      white-space: nowrap;
     }
   </style>
 </head>
 <body>
   <nav class="navbar">
-    <div class="logo">💛 SmartCampus</div>
+    <div class="logo">SmartCampus</div>
     <div class="nav-icons">
       <div class="notif-icon" onclick="location.href='notifikasi.html'">🔔 <span class="badge">2</span></div>
-      <div id="themeToggle">☀️</div>
+      <div id="themeToggle">🌙</div>
     </div>
   </nav>
 
   <div class="container">
-    <div class="card profile-card">
+    <div class="card">
       <div class="profile-header">
-        <!-- FOTO LANGSUNG DARI URL/GAMBAR -->
-        <img src="echa.jpeg" alt="Profile" class="profile-avatar" style="object-fit: cover;">
+        <img src="echa.jpeg" 
+             alt="Profile" class="profile-avatar">
         <h2 class="profile-name">Echa Ardia P</h2>
         <p class="nim">NIM: 202410003</p>
         <div class="bio-text">
-          📌 Mahasiswa aktif semester 5 | Tech Enthusiast | Selalu semangat belajar hal baru ✨
+          Mahasiswa aktif semester 5 | Tech Enthusiast | Selalu semangat belajar hal baru
         </div>
       </div>
       
       <div class="profile-info">
         <div class="info-item">
-          <span class="info-label">📧 Email</span>
-          <span class="info-value">echaardia@gmail.com</span>
+          <span class="info-label">Email</span>
+          <span class="info-value">ardiachacha@gmail.com</span>
         </div>
         <div class="info-item">
-          <span class="info-label">📱 No. HP</span>
+          <span class="info-label">No. HP</span>
           <span class="info-value">0857-4577-0970</span>
         </div>
         <div class="info-item">
-          <span class="info-label">🎓 Prodi</span>
+          <span class="info-label">Prodi</span>
           <span class="info-value">D3 Komputerisasi Akuntansi</span>
         </div>
         <div class="info-item">
-          <span class="info-label">🏫 Fakultas</span>
+          <span class="info-label">Fakultas</span>
           <span class="info-value">Fakultas Komputer</span>
         </div>
         <div class="info-item">
-          <span class="info-label">📊 IPK</span>
+          <span class="info-label">IPK</span>
           <span class="info-value">3.85</span>
         </div>
         <div class="info-item">
-          <span class="info-label">✅ SKS Lulus</span>
+          <span class="info-label">SKS Lulus</span>
           <span class="info-value">86</span>
         </div>
         <div class="info-item">
-          <span class="info-label">📍 Semester</span>
+          <span class="info-label">Semester</span>
           <span class="info-value">Semester 5</span>
         </div>
       </div>
 
-      <!-- Social Media Section -->
       <div class="sosial-media-section">
         <div class="sosial-media-title">
-          🌐 <span>Media Sosial</span>
+          <span>Media Sosial</span>
         </div>
         <div class="sosial-icons">
-          <!-- Instagram -->
           <a href="https://instagram.com/whitecagess" target="_blank" class="sosial-link instagram">
             <span class="sosial-icon">📷</span>
             <span class="sosial-name">Instagram</span>
           </a>
-          <!-- GitHub -->
           <a href="https://github.com/echaardia" target="_blank" class="sosial-link github">
             <span class="sosial-icon">🐙</span>
             <span class="sosial-name">GitHub</span>
           </a>
-          <!-- WhatsApp -->
           <a href="https://wa.me/6285745770970" target="_blank" class="sosial-link whatsapp">
             <span class="sosial-icon">💬</span>
             <span class="sosial-name">WhatsApp</span>
@@ -229,21 +402,20 @@
         </div>
       </div>
 
-      <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+      <button class="btn-logout" onclick="logout()">Logout</button>
     </div>
   </div>
 
   <nav class="bottom-nav">
-    <a href="dashboard.html" class="nav-item">🏠 Home</a>
-    <a href="jadwal.html" class="nav-item">📅 Jadwal</a>
-    <a href="tugas.html" class="nav-item">📚 Tugas</a>
-    <a href="profil.html" class="nav-item active">👤 Profil</a>
+    <a href="dashboard.html" class="nav-item">Home</a>
+    <a href="jadwal.html" class="nav-item">Jadwal</a>
+    <a href="tugas.html" class="nav-item">Tugas</a>
+    <a href="profil.html" class="nav-item active">Profil</a>
   </nav>
 
   <div id="toast"></div>
 
   <script>
-    // Toast notification
     function showToast(message) {
       let toast = document.getElementById('toast');
       if (!toast) {
@@ -258,23 +430,22 @@
       }, 2000);
     }
 
-    // Dark Mode - Default DARK
     function initTheme() {
       const savedTheme = localStorage.getItem('darkMode');
       
       if (savedTheme === null) {
-        // Default ke dark mode
-        document.body.classList.add('dark');
-        localStorage.setItem('darkMode', 'enabled');
+        document.body.classList.add('light');
+        localStorage.setItem('darkMode', 'disabled');
         const themeToggle = document.getElementById('themeToggle');
-        if (themeToggle) themeToggle.textContent = '☀️';
+        if (themeToggle) themeToggle.textContent = '🌙';
       } else if (savedTheme === 'enabled') {
         document.body.classList.add('dark');
+        document.body.classList.remove('light');
         const themeToggle = document.getElementById('themeToggle');
         if (themeToggle) themeToggle.textContent = '☀️';
       } else {
-        document.body.classList.remove('dark');
         document.body.classList.add('light');
+        document.body.classList.remove('dark');
         const themeToggle = document.getElementById('themeToggle');
         if (themeToggle) themeToggle.textContent = '🌙';
       }
@@ -289,14 +460,14 @@
         localStorage.setItem('darkMode', 'disabled');
         const themeToggle = document.getElementById('themeToggle');
         if (themeToggle) themeToggle.textContent = '🌙';
-        showToast('☀️ Mode terang aktif');
+        showToast('Mode terang aktif');
       } else {
         document.body.classList.remove('light');
         document.body.classList.add('dark');
         localStorage.setItem('darkMode', 'enabled');
         const themeToggle = document.getElementById('themeToggle');
         if (themeToggle) themeToggle.textContent = '☀️';
-        showToast('🌙 Mode gelap aktif');
+        showToast('Mode gelap aktif');
       }
     }
 
@@ -305,7 +476,6 @@
       window.location.href = 'login.html';
     }
 
-    // Initialize
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
       

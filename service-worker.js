@@ -1,38 +1,48 @@
 const CACHE_NAME = 'smart-campus-v1';
 const urlsToCache = [
-  '/',
-  '/index.html',
-  '/login.html',
-  '/dashboard.html',
-  '/jadwal.html',
-  '/tugas.html',
-  '/profil.html',
-  '/notifikasi.html',
-  '/style.css',
-  '/script.js',
-  '/jadwal.json'
+  'login.html',
+  'dashboard.html',
+  'jadwal.html',
+  'tugas.html',
+  'profil.html',
+  'notifikasi.html',
+  'manifest.json'
 ];
 
+// Install Service Worker
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(urlsToCache))
+      .then(cache => {
+        return cache.addAll(urlsToCache);
+      })
   );
 });
 
+// Fetch dengan cache first
 self.addEventListener('fetch', event => {
   event.respondWith(
     caches.match(event.request)
-      .then(response => response || fetch(event.request))
+      .then(response => {
+        if (response) {
+          return response;
+        }
+        return fetch(event.request);
+      })
   );
 });
 
+// Update cache
 self.addEventListener('activate', event => {
+  const cacheWhitelist = [CACHE_NAME];
   event.waitUntil(
-    caches.keys().then(keys => {
+    caches.keys().then(cacheNames => {
       return Promise.all(
-        keys.filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+        cacheNames.map(cacheName => {
+          if (cacheWhitelist.indexOf(cacheName) === -1) {
+            return caches.delete(cacheName);
+          }
+        })
       );
     })
   );
